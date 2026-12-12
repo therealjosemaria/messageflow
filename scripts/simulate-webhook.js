@@ -55,7 +55,7 @@ export function createSimulator({ now = Date.now, respond = message => runPipeli
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const simulate = createSimulator();
   const event = new URLSearchParams({ MessageSid: 'SIM-example-1', From: FROM, To: TO,
-    Body: 'What is the price of the 300 mm pipe?' });
+    Body: 'What is the price of a notebook?' });
   const first = await simulate(event);
   const retry = await simulate(event);
   console.log(JSON.stringify({ first, retry, note: 'Duplicate memory is local to this process and expires after one minute.' }, null, 2));

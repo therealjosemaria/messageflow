@@ -41,7 +41,7 @@
             <p class="try-label">TRY A QUESTION</p>
             <div class="prompts" aria-label="Example messages">
               <button type="button" data-prompt="What products are available?">What products are available?</button>
-              <button type="button" data-prompt="Can I get a quote?">Can I get a quote?</button>
+              <button type="button" data-prompt="How much is a notebook?">How much is a notebook?</button>
               <button type="button" data-prompt="How does delivery work?">How does delivery work?</button>
             </div>
             <form id="message-form" class="composer">
@@ -61,7 +61,7 @@
               <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Simulated messaging transport</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validated and sample context selected</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted by default; no model call</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply delivered</h3><p>Response returned to this conversation</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Response returned to this conversation</p></div><span class="stage-indicator">WAITING</span></li>
             </ol>
             <div id="trace-meta" class="trace-meta"><div><span>TRANSPORT</span><strong id="transport-value">Simulated</strong></div><div><span>RESPONSE SOURCE</span><strong id="model-value">Scripted by default</strong></div><div><span>REQUEST ID</span><strong id="request-value">—</strong></div></div>
             <div class="scenario"><div><p class="trace-heading">Explore a failure</p><p class="trace-subtitle">See how the service handles a simulated failure.</p></div><label for="scenario-select">Response scenario</label><select id="scenario-select"><option value="normal">Normal response</option><option value="timeout">Simulated model timeout</option><option value="unavailable">Simulated model unavailable</option></select></div>

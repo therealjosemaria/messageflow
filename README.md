@@ -38,8 +38,8 @@ is operator-controlled, not supplied by visitors; use only a trusted endpoint.
 This reconstruction does not implement or authenticate actual Twilio webhooks,
 durable message delivery, duplicate prevention, a conversation database or
 client-facing transactions. Those are distinct engineering concerns, not claims
-of the sandbox. The user has confirmed the historical integration; the recovered
-client checkout did not contain the connecting component.
+of the sandbox. I built the historical integration; the recovered client checkout
+does not contain its connecting component.
 
 ## Local inference check
 

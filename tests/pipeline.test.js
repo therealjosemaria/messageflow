@@ -3,15 +3,22 @@ import assert from 'node:assert/strict';
 import { runPipeline, InputError } from '../lib/pipeline.js';
 import handler from '../api/message.js';
 
-const sample = { message: 'What is the price of the 300 mm pipe?', scenario: 'normal' };
+const sample = { message: 'What is the price of a notebook?', scenario: 'normal' };
 
 test('simulated request returns a fictional answer and honest provenance without a network call', async () => {
   const result = await runPipeline(sample, { env: {}, fetchImpl: () => { throw new Error('unexpected network'); } });
-  assert.match(result.reply, /\$120/);
+  assert.match(result.reply, /\$12/);
   assert.match(result.transport, /simulated/i);
   assert.match(result.model, /simulated/i);
   assert.equal(result.stages.find(s => s.name === 'Model response').status, 'simulated');
   assert.match(result.request_id, /^[a-f0-9-]{36}$/);
+});
+
+test('the fictional stationery catalogue answers a pen question and a general product question', async () => {
+  const pen = await runPipeline({ message: 'How much are pens?' }, { env: {} });
+  const catalogue = await runPipeline({ message: 'What products are available?' }, { env: {} });
+  assert.match(pen.reply, /\$4/);
+  assert.match(catalogue.reply, /notebooks at \$12 and pens at \$4/);
 });
 
 for (const scenario of ['timeout', 'unavailable']) {

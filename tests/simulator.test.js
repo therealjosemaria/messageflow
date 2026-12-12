@@ -4,12 +4,12 @@ import { createSimulator } from '../scripts/simulate-webhook.js';
 
 function event(changes = {}) {
   return new URLSearchParams({ MessageSid: 'SIM-1', From: 'whatsapp:+15550100001',
-    To: 'whatsapp:+15550100002', Body: 'How much is 300 mm pipe?', ...changes });
+    To: 'whatsapp:+15550100002', Body: 'How much is a notebook?', ...changes });
 }
 
 test('a synthetic event uses the existing scripted pipeline without external calls', async () => {
   const result = await createSimulator()(event());
-  assert.match(result.reply, /\$120/);
+  assert.match(result.reply, /\$12/);
   assert.match(result.responseSource, /simulated/i);
   assert.match(result.authentication, /not implemented/i);
   assert.equal(result.duplicate, false);
