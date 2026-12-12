@@ -56,6 +56,16 @@ test('model URL cannot be selected by a visitor and configured literal private a
   }
 });
 
+test('loopback model requires an explicit local opt-in', async () => {
+  const env = { DEMO_MODEL_MODE: 'live', DEMO_MODEL_URL: 'http://127.0.0.1:39879/v1/chat/completions', DEMO_MODEL_NAME: 'local-test', DEMO_MODEL_API_KEY: 'unused', DEMO_ALLOW_LOOPBACK: '1' };
+  const result = await runPipeline(sample, { env, fetchImpl: async url => {
+    assert.equal(url, env.DEMO_MODEL_URL);
+    return { ok: true, json: async () => ({ choices: [{ message: { content: 'Local model answer.' } }] }) };
+  }});
+  assert.equal(result.model, 'Live model');
+  assert.equal(result.reply, 'Local model answer.');
+});
+
 test('failed and invalid model configurations do not impersonate a simulated or live answer', async () => {
   for (const env of [
     { DEMO_MODEL_MODE: 'live', DEMO_MODEL_URL: 'http://localhost:3000', DEMO_MODEL_NAME: 'test', DEMO_MODEL_API_KEY: 'key' },

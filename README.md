@@ -44,10 +44,26 @@ client checkout did not contain the connecting component.
 ## Local inference check
 
 On 12 December 2026, a separate, loopback-only llama.cpp server on a Raspberry Pi
-loaded Qwen2.5-1.5B-Instruct Q4_K_M and answered a fictional catalogue question
-through its chat-completions endpoint. One synthetic request returned the expected
-price in approximately 3.6 seconds. The process was stopped after the check. This
-is a narrow local feasibility test, not a benchmark or a connected public model.
+loaded Qwen2.5-1.5B-Instruct Q4_K_M. The sandbox API sent it a fictional customer
+question and returned its generated answer with `Live model` provenance in about
+5.8 seconds. Both test processes were stopped afterwards. This is one local
+end-to-end request, not a benchmark or a connected public model.
+
+To reproduce on a machine with `llama-server` and a compatible local model file,
+start the model server bound to `127.0.0.1:39879` (consult its own instructions).
+Then in a separate terminal start this app:
+
+```sh
+DEMO_MODEL_MODE=live \
+DEMO_MODEL_URL=http://127.0.0.1:39879/v1/chat/completions \
+DEMO_MODEL_NAME=local-model \
+DEMO_MODEL_API_KEY=local-unused \
+DEMO_ALLOW_LOOPBACK=1 npm start
+```
+
+The example key is a placeholder for an unauthenticated loopback server, not a
+credential. Stop the model when finished. Use synthetic data and a separate model
+process; do not point the sandbox at a customer deployment.
 
 ## Run locally
 
@@ -62,7 +78,9 @@ Open `http://127.0.0.1:3000`. The server binds only to loopback. Local defaults
 are scripted and use no credentials or external model calls. To configure live
 inference locally, consult `.env.example` and provide environment variables to
 the process without committing credentials. Live mode requires an operator-
-controlled HTTPS endpoint; it is not enabled by simply changing the UI.
+controlled HTTPS endpoint, or an explicitly enabled loopback URL for local
+development (`DEMO_ALLOW_LOOPBACK=1`). Never enable loopback mode on a hosted
+deployment. Live mode is not enabled by simply changing the UI.
 
 ## Tests and tradeoffs
 
