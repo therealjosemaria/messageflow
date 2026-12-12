@@ -41,6 +41,14 @@ client-facing transactions. Those are distinct engineering concerns, not claims
 of the sandbox. The user has confirmed the historical integration; the recovered
 client checkout did not contain the connecting component.
 
+## Local inference check
+
+On 12 December 2026, a separate, loopback-only llama.cpp server on a Raspberry Pi
+loaded Qwen2.5-1.5B-Instruct Q4_K_M and answered a fictional catalogue question
+through its chat-completions endpoint. One synthetic request returned the expected
+price in approximately 3.6 seconds. The process was stopped after the check. This
+is a narrow local feasibility test, not a benchmark or a connected public model.
+
 ## Run locally
 
 Requires Node.js 20 or later. No package install is needed.
