@@ -82,6 +82,11 @@ controlled HTTPS endpoint, or an explicitly enabled loopback URL for local
 development (`DEMO_ALLOW_LOOPBACK=1`). Never enable loopback mode on a hosted
 deployment. Live mode is not enabled by simply changing the UI.
 
+For a local exercise of a synthetic form-shaped message and duplicate retry,
+run `node scripts/simulate-webhook.js`. This is a command-line simulation, not
+an authenticated Twilio webhook or durable delivery system. See
+[`scripts/SIMULATOR.md`](scripts/SIMULATOR.md) for its limits.
+
 ## Tests and tradeoffs
 
 `npm test` covers validation, scripted responses, failure simulation, configured
