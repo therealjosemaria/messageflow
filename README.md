@@ -1,0 +1,71 @@
+# Messageflow
+
+An interactive reconstruction of a WhatsApp assistant built and deployed by
+José Mosciaro for a real business. The historical service connected incoming
+WhatsApp messages through Twilio to a locally hosted language model. This public
+work sample uses fictional products and a separate implementation so reviewers
+can explore the workflow without accessing the client system.
+
+## Explore
+
+Enter a sample customer enquiry and follow its journey through transport,
+validation, response and delivery. Select the timeout or unavailable scenario
+to see how the system responds when the assistant cannot answer.
+
+The browser simulates the messaging channel: it does not send WhatsApp messages
+or call Twilio. In the default configuration responses are scripted; the response
+source and simulated failures are explicitly marked in the interface. No real
+customer information or original client code is included. Please use fictional
+messages. Requests are not intentionally persisted by the application; hosting
+infrastructure may retain operational request metadata.
+
+## Architecture
+
+Browser → `POST /api/message` → request validation and fictional catalogue →
+response adapter → reply and stage trace. The HTTP API is a Vercel Function.
+Stage times are elapsed milliseconds from the start of processing, not separate
+network or model latency measurements.
+
+The live adapter can call an operator-configured OpenAI-compatible chat-completions
+endpoint using a secret, a request timeout and an output-token cap. It reports
+failure explicitly; it never silently presents a scripted answer as a model answer.
+The supplied configuration uses scripted responses. Live inference is **not
+configured or validated on the public deployment**. Before exposing it publicly,
+add shared rate/concurrency limits and provider spending limits, secure and test
+the model gateway, and verify the actual endpoint and latency. URL configuration
+is operator-controlled, not supplied by visitors; use only a trusted endpoint.
+
+This reconstruction does not implement or authenticate actual Twilio webhooks,
+durable message delivery, duplicate prevention, a conversation database or
+client-facing transactions. Those are distinct engineering concerns, not claims
+of the sandbox. The user has confirmed the historical integration; the recovered
+client checkout did not contain the connecting component.
+
+## Run locally
+
+Requires Node.js 20 or later. No package install is needed.
+
+```sh
+npm test
+npm start
+```
+
+Open `http://127.0.0.1:3000`. The server binds only to loopback. Local defaults
+are scripted and use no credentials or external model calls. To configure live
+inference locally, consult `.env.example` and provide environment variables to
+the process without committing credentials. Live mode requires an operator-
+controlled HTTPS endpoint; it is not enabled by simply changing the UI.
+
+## Tests and tradeoffs
+
+`npm test` covers validation, scripted responses, failure simulation, configured
+model requests with mocked transport, timeouts, error redaction and the HTTP
+handler. Real external-model response quality, production-scale load, real Twilio
+delivery and persistent idempotency have not been validated.
+
+## Project provenance
+
+The historical client system was built and deployed by José. This public code
+is a newly written reconstruction, not a copy of the client's private deployment.
+No claim of vLLM, GPU infrastructure, commercial WhatsApp delivery by this
+sandbox or live model inference in the default configuration is made.
