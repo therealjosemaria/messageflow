@@ -46,3 +46,8 @@ h1 em{color:#525c69}
 footer a{margin-left:0}
 .design-options{margin-top:62px}.design-options .section-kicker{margin-bottom:10px}.design-options>h3{font-size:24px;letter-spacing:-.7px;margin:0;font-weight:650}.design-options-intro{font-size:13px;line-height:1.6;color:#62666e;margin:10px 0 0}.design-options .engineering-grid{margin-top:24px}
 @media(max-width:480px){.design-options{margin-top:48px}.design-options>h3{font-size:22px}}
+
+/* Compact navigation and diagram, keeping the original responsive layout. */
+.header-right a{display:inline-flex;align-items:center;gap:6px}.header-right svg{flex:none}.architecture-flow{padding-top:0}
+@media(max-width:400px){.brand{font-size:12px;letter-spacing:.5px}.header-right{gap:10px;font-size:9px}.header-right svg{width:14px;height:14px}}
+@media(max-width:360px){.topbar{gap:16px}.header-right .social-label{display:none}}
