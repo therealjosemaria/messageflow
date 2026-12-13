@@ -61,10 +61,10 @@ function revealMobileReply(message) {
 }
 
 const initialStages = [
-  ['Message received', 'Simulated channel'],
-  ['Request prepared', 'Message validated and sample context selected'],
+  ['Message received', 'Browser message'],
+  ['Request prepared', 'Message validation and catalogue context'],
   ['Assistant response', 'Scripted response'],
-  ['Reply returned', 'Response returned to this conversation'],
+  ['Reply returned', 'Reply to browser'],
 ];
 
 function setTraceState(value) {

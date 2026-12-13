@@ -7,7 +7,7 @@ const sample = { message: 'What is the price of a notebook?', scenario: 'normal'
 
 test('simulated request returns a fictional answer and honest provenance without a network call', async () => {
   const result = await runPipeline(sample, { env: {}, fetchImpl: () => { throw new Error('unexpected network'); } });
-  assert.match(result.reply, /\$12/);
+  assert.equal(result.reply, 'A notebook is $12.');
   assert.match(result.transport, /simulated/i);
   assert.match(result.model, /simulated/i);
   assert.equal(result.stages.find(s => s.name === 'Model response').status, 'simulated');
@@ -17,7 +17,7 @@ test('simulated request returns a fictional answer and honest provenance without
 test('the fictional stationery catalogue answers a pen question and a general product question', async () => {
   const pen = await runPipeline({ message: 'How much are pens?' }, { env: {} });
   const catalogue = await runPipeline({ message: 'What products are available?' }, { env: {} });
-  assert.match(pen.reply, /\$4/);
+  assert.equal(pen.reply, 'Pens are $4 each.');
   assert.match(catalogue.reply, /notebooks at \$12 and pens at \$4/);
 });
 
