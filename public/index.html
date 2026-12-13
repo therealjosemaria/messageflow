@@ -49,12 +49,12 @@
         <article><span>SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
         <article><span>VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
         <article><span>STATE</span><h3>Session lifecycle</h3><p>In-memory conversation state with expiry and periodic cleanup.</p></article>
-        <article><span>TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
-        <article><span>DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication; ordinary-message suppression has a known gap.</p></article>
+        <article><span>TRAFFIC</span><h3>Rate limiting</h3><p>In-memory rate limiting per session.</p></article>
+        <article><span>DELIVERY</span><h3>Duplicate handling</h3><p>Message ID checks for repeated deliveries.</p></article>
         <article><span>HANDOFF</span><h3>Human handoff</h3><p>Customers can request sales follow-up; the notification includes available quote details.</p></article>
         <article><span>STARTUP</span><h3>Startup checks</h3><p>Required configuration and messaging templates checked before startup.</p></article>
-        <article><span>OBSERVABILITY</span><h3>Event logging</h3><p>Event IDs link routing, validation and failure logs.</p></article>
         <article><span>RECOVERY</span><h3>Failure handling</h3><p>Handoff retries and an attempted alert if all handoffs fail.</p></article>
+        <article><span>OBSERVABILITY</span><h3>Event logging</h3><p>Event IDs link routing, validation and failure logs.</p></article>
       </div>
     </section>
     <section class="design-options" aria-labelledby="design-options-title">
