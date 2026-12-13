@@ -19,7 +19,8 @@
       <div class="intro-copy">
         <p class="eyebrow"><span></span> MESSAGING / INFERENCE / DELIVERY</p>
         <h1 id="page-title">A closer look at<br><em>the message pipeline.</em></h1>
-        <p class="lede">An interactive reconstruction of a client messaging system, from enquiry to reply.</p>
+        <p class="lede">From customer enquiry to response.</p>
+        <a class="intro-action" href="#sandbox">TRY THE DEMO <span aria-hidden="true">↓</span></a>
       </div>
       <div class="context"><span class="context-number">01 / OVERVIEW</span><p>Originally built for a real business. This public sandbox uses fictional data.</p></div>
     </section>
@@ -35,7 +36,7 @@
       </ol>
     </section>
 
-    <section class="workspace" aria-label="Message sandbox">
+    <section class="workspace" id="sandbox" aria-label="Message sandbox">
       <div class="workspace-head">
         <div><p class="section-kicker">INTERACTIVE WALKTHROUGH</p><h2>Run a request</h2></div>
         <span class="safe-badge"><span></span> SIMULATED TRANSPORT &amp; RESPONSE</span>
@@ -62,7 +63,7 @@
           </div>
         </section>
         <section class="trace-panel" aria-labelledby="trace-title">
-          <div class="panel-head trace-head"><div><p class="panel-kicker">02 / EXECUTION</p><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state">READY</span></div>
+          <div class="panel-head trace-head"><div><p class="panel-kicker">02 / EXECUTION</p><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
           <div class="trace-content">
             <ol id="stages" class="stages" aria-label="Processing stages">
               <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Simulated messaging transport</p></div><span class="stage-indicator">WAITING</span></li>
@@ -86,10 +87,10 @@
         <article><span>02 / VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
         <article><span>03 / STATE</span><h3>Session lifecycle</h3><p>In-memory conversation state with expiry and periodic cleanup.</p></article>
         <article><span>04 / TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
-        <article><span>05 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication logic; suppression behavior is under review.</p></article>
+        <article><span>05 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication; ordinary-message suppression has a known gap.</p></article>
         <article><span>06 / OPERATIONS</span><h3>Failure handling</h3><p>Event-linked logs, handoff retries and an attempted alert if all handoffs fail.</p></article>
       </div>
-      <p class="project-note">These details describe the original implementation. This public reconstruction simulates transport and responses; it does not implement the original webhook verification or rate limiting. A separate local exercise demonstrates in-process duplicate handling.</p>
+      <p class="project-note">The original system is described above. This sandbox uses simulated messaging and scripted responses; it does not implement webhook verification or rate limiting. A local exercise demonstrates in-process duplicate handling.</p>
     </section>
   </main>
   <footer><span class="footer-brand">MESSAGEFLOW</span><p>AN INTERACTIVE ENGINEERING WORK SAMPLE</p><a href="https://github.com/therealjosemaria/messageflow">GITHUB ↗</a><span>BUILT BY JOSÉ MOSCIARO</span></footer>

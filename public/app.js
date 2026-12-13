@@ -11,7 +11,7 @@ const prompts = [...document.querySelectorAll('[data-prompt]')];
 
 function addMessage(text, direction) {
   const container = document.createElement('div');
-  container.className = `message ${direction}`;
+  container.className = `message ${direction} message-new`;
   const label = document.createElement('span');
   label.className = 'message-label';
   label.textContent = direction === 'outgoing' ? 'YOU' : 'ASSISTANT';
@@ -31,6 +31,11 @@ const initialStages = [
   ['Assistant response', 'Scripted by default; no model call'],
   ['Reply returned', 'Response returned to this conversation'],
 ];
+
+function setTraceState(value) {
+  state.textContent = value;
+  state.dataset.state = value.toLowerCase();
+}
 
 function stageElement(index, name, description, stageStatus = '', indicator = 'WAITING') {
   const node = document.createElement('li');
@@ -71,7 +76,7 @@ function renderTrace(data) {
   document.querySelector('#transport-value').textContent = String(data.transport || 'Simulated');
   document.querySelector('#model-value').textContent = String(data.model || 'Not specified');
   document.querySelector('#request-value').textContent = String(data.request_id || '—');
-  state.textContent = stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE';
+  setTraceState(stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE');
 }
 
 function setBusy(busy) {
@@ -97,7 +102,7 @@ form.addEventListener('submit', async event => {
   statusMessage.textContent = '';
   resetTrace();
   setBusy(true);
-  state.textContent = 'PROCESSING';
+  setTraceState('PROCESSING');
   stageList.firstElementChild.classList.add('active');
   stageList.firstElementChild.querySelector('.stage-indicator').textContent = 'PROCESSING';
   try {
@@ -118,7 +123,7 @@ form.addEventListener('submit', async event => {
   } catch (error) {
     stageList.firstElementChild.className = 'stage error';
     stageList.firstElementChild.querySelector('.stage-indicator').textContent = 'ERROR';
-    state.textContent = 'UNAVAILABLE';
+    setTraceState('UNAVAILABLE');
     statusMessage.textContent = error.name === 'AbortError' ? 'The request timed out. Please try again.' : error.message || 'The service is unavailable. Please try again.';
     addMessage('The sandbox could not complete that request. Please try again.', 'incoming');
   } finally {
