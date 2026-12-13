@@ -72,7 +72,7 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
   .architecture-flow{display:block;padding:0}
   .architecture-flow li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:baseline;column-gap:12px;position:relative;border:0;padding:0 0 18px 24px}
   .architecture-flow li:last-child{padding-bottom:0}
-  .architecture-flow li:not(:last-child)::after{content:"↓";display:flex;align-items:center;justify-content:center;position:absolute;left:0;right:auto;top:10px;bottom:-1px;width:9px;padding:0;background:linear-gradient(90deg,transparent 4px,#718299 4px,#718299 5px,transparent 5px);color:#c1c8d0;font:14px/1 system-ui,sans-serif}
+  .architecture-flow li:not(:last-child)::after{content:"↓";display:flex;align-items:center;justify-content:center;position:absolute;left:0;right:auto;top:auto;bottom:0;width:9px;height:18px;padding:0;background:linear-gradient(90deg,transparent 4px,#718299 4px,#718299 5px,transparent 5px);color:#c1c8d0;font:14px/1 system-ui,sans-serif}
   .architecture-flow li strong{font-size:14px;line-height:1.4}
   .architecture-flow li small{margin:0;text-align:right;line-height:1.4}
 
