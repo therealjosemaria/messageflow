@@ -11,18 +11,8 @@ const stageList = document.querySelector('#stages');
 const state = document.querySelector('#trace-state');
 const statusMessage = document.querySelector('#status-message');
 const prompts = [...document.querySelectorAll('[data-prompt]')];
-const scenario = document.querySelector('.scenario');
 const mobileLayout = window.matchMedia('(max-width: 800px)');
 const coarsePointer = window.matchMedia('(pointer: coarse)');
-
-// Keep the same control and selection when switching viewport sizes. On a
-// phone the scenario belongs beside the input, not below the whole trace.
-function placeScenario() {
-  if (mobileLayout.matches) form.before(scenario);
-  else statusMessage.before(scenario);
-}
-placeScenario();
-mobileLayout.addEventListener('change', placeScenario);
 
 function focusInputForKeyboard() {
   if (!coarsePointer.matches) input.focus();
@@ -96,7 +86,6 @@ function stageElement(index, name, description, stageStatus = '', indicator = 'W
 
 function resetTrace() {
   stageList.replaceChildren(...initialStages.map(([name, description], index) => stageElement(index, name, description)));
-  document.querySelector('#request-value').textContent = '—';
 }
 
 function renderTrace(data) {
@@ -107,7 +96,6 @@ function renderTrace(data) {
     const name = stage.name === 'Model response' ? 'Assistant response' : String(stage.name || 'Processing');
     return stageElement(index, name, String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
   }));
-  document.querySelector('#request-value').textContent = String(data.request_id || '—');
   setTraceState(stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE');
 }
 
