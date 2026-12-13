@@ -26,9 +26,9 @@ function addMessage(text, direction) {
 }
 
 const initialStages = [
-  ['Message received', 'Browser message'],
+  ['Message received', 'Simulated channel'],
   ['Request prepared', 'Message validated and sample context selected'],
-  ['Assistant response', 'Response prepared'],
+  ['Assistant response', 'Scripted response'],
   ['Reply returned', 'Response returned to this conversation'],
 ];
 

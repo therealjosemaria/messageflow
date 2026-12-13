@@ -24,22 +24,21 @@
 
     <section class="architecture" aria-label="Client system message pipeline">
       <ol class="architecture-flow" aria-label="Client system flow">
-        <li><span>01</span><strong>WhatsApp</strong><small>Customer message</small></li>
-        <li><span>02</span><strong>Twilio</strong><small>Messaging channel</small></li>
-        <li><span>03</span><strong>API service</strong><small>Request handling</small></li>
-        <li><span>04</span><strong>Qwen2.5 1.5B</strong><small>Instruct model · llama.cpp on Pi</small></li>
-        <li><span>05</span><strong>Reply</strong><small>Back to customer</small></li>
+        <li><strong>WhatsApp</strong><small>Customer message</small></li>
+        <li><strong>Twilio</strong><small>Messaging channel</small></li>
+        <li><strong>API service</strong><small>Request handling</small></li>
+        <li><strong>Qwen2.5 1.5B</strong><small>Instruct model · llama.cpp on Pi</small></li>
+        <li><strong>Reply</strong><small>Back to customer</small></li>
       </ol>
     </section>
 
     <section class="workspace" id="sandbox" aria-label="Message sandbox">
       <div class="workspace-head">
         <div><p class="section-kicker">INTERACTIVE DEMO</p><h2>Run a request</h2></div>
-        <span class="safe-badge" aria-label="Simulated messaging channel and scripted replies">SIMULATED · SCRIPTED</span>
       </div>
       <div class="workspace-grid">
         <section class="chat-panel" aria-labelledby="chat-title">
-          <div class="panel-head chat-head"><div><p class="panel-kicker">01 / INPUT</p><h3 id="chat-title">Conversation</h3></div></div>
+          <div class="panel-head chat-head"><div><h3 id="chat-title">Conversation</h3></div></div>
           <div class="chat-scroll" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
             <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
           </div>
@@ -58,12 +57,12 @@
           </div>
         </section>
         <section class="trace-panel" aria-labelledby="trace-title">
-          <div class="panel-head trace-head"><div><p class="panel-kicker">02 / EXECUTION</p><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
+          <div class="panel-head trace-head"><div><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
           <div class="trace-content">
             <ol id="stages" class="stages" aria-label="Processing stages">
-              <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Simulated channel</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validated and sample context selected</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Response prepared</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Response returned to this conversation</p></div><span class="stage-indicator">WAITING</span></li>
             </ol>
             <p class="timing-note">Times are offsets from the start of the request.</p>
