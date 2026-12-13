@@ -12,6 +12,8 @@ The original assistant used Qwen2.5 1.5B Instruct with llama.cpp. Its recovered
 local runner specifies a Q4_K_M GGUF model. The messaging service includes
 Twilio signature checks, input validation, in-memory session expiry, per-session
 rate limiting, event-linked logs, and a retry and alert path for failed handoffs.
+Customers could request sales follow-up; the notification included available
+quote details for the team.
 It also contains MessageSid deduplication logic; review of the recovered code
 found that ordinary messages recorded without a response key can be treated as
 cache misses, so reliable duplicate suppression is not established. Session and
@@ -21,11 +23,19 @@ These describe the original implementation, not features of the public
 simulation. The recovered checkout does not contain the component connecting
 the messaging service to the model.
 
+## Design options
+
+Depending on availability, latency and budget requirements, this architecture
+could be extended with a second local or cloud deployment, a durable queue such
+as Amazon SQS with idempotent consumers, and workload-specific load testing,
+additional capacity or Redis caching. These are design options, not features
+of the deployed client system or public demo.
+
 ## Explore
 
 Enter a sample customer enquiry and follow its journey through transport,
-validation, response and delivery. Select the timeout or unavailable scenario
-to see how the system responds when the assistant cannot answer.
+validation, response and delivery. Select the unavailable scenario to see
+how the system responds when the assistant cannot answer.
 
 The browser simulates the messaging channel: it does not send WhatsApp messages
 or call Twilio. In the default configuration responses are scripted; the response

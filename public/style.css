@@ -44,3 +44,5 @@ h1 em{color:#525c69}
 .composer button:hover{background:#30465c}
 .trace-meta{grid-template-columns:1fr}
 footer a{margin-left:0}
+.design-options{margin-top:62px}.design-options .section-kicker{margin-bottom:10px}.design-options>h3{font-size:24px;letter-spacing:-.7px;margin:0;font-weight:650}.design-options-intro{font-size:13px;line-height:1.6;color:#62666e;margin:10px 0 0}.design-options .engineering-grid{margin-top:24px}
+@media(max-width:480px){.design-options{margin-top:48px}.design-options>h3{font-size:22px}}
