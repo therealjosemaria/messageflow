@@ -64,3 +64,4 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .engineering-grid article>span,.stage-indicator,.try-label,.stage p,.timing-note,.panel-kicker,.trace-meta span,.time,.composer input::placeholder{color:#626770}
 .engineering-grid article>span,.try-label,.panel-kicker,.message-label,.safe-badge,.trace-meta span{font-size:10px}
 @media(max-width:400px){footer .footer-brand{font-size:12px;letter-spacing:.5px}}
+.scenario label:first-child{margin-top:0}
