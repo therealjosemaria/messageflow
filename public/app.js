@@ -26,9 +26,9 @@ function addMessage(text, direction) {
 }
 
 const initialStages = [
-  ['Message received', 'Simulated messaging transport'],
+  ['Message received', 'Browser message'],
   ['Request prepared', 'Message validated and sample context selected'],
-  ['Assistant response', 'Scripted by default; no model call'],
+  ['Assistant response', 'Response prepared'],
   ['Reply returned', 'Response returned to this conversation'],
 ];
 
@@ -61,8 +61,6 @@ function stageElement(index, name, description, stageStatus = '', indicator = 'W
 
 function resetTrace() {
   stageList.replaceChildren(...initialStages.map(([name, description], index) => stageElement(index, name, description)));
-  document.querySelector('#transport-value').textContent = 'Simulated';
-  document.querySelector('#model-value').textContent = 'Scripted by default';
   document.querySelector('#request-value').textContent = '—';
 }
 
@@ -73,8 +71,6 @@ function renderTrace(data) {
     const duration = Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
     return stageElement(index, String(stage.name || 'Processing'), String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
   }));
-  document.querySelector('#transport-value').textContent = String(data.transport || 'Simulated');
-  document.querySelector('#model-value').textContent = String(data.model || 'Not specified');
   document.querySelector('#request-value').textContent = String(data.request_id || '—');
   setTraceState(stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE');
 }

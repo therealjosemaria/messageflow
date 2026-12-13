@@ -27,3 +27,20 @@ h1 em{color:#365c91}
 @media(prefers-reduced-motion:no-preference){.message-new{animation:message-in .18s ease-out both}@keyframes message-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:480px){.composer input,.scenario select{font-size:16px}.composer button{width:44px;height:44px}.prompts button{min-height:44px}.stage-indicator{font-size:9px}}
+
+/* Restrained slate accents keep the focus on the workflow and request. */
+:root{--blue:#40566e;--blue-deep:#30465c;--blue-pale:#eff2f5}
+.intro{grid-template-columns:1fr}
+.intro-copy{max-width:860px}
+.brand-mark{background:#303843}
+h1 em{color:#525c69}
+.architecture,.architecture-flow li:not(:last-child):after{background:#242a33}
+.architecture-flow li{border-top-color:#68717d}
+.architecture-flow li:not(:last-child):after{color:#c1c8d0}
+.architecture-flow li:nth-child(4) strong{color:#e4e9ee}
+.safe-badge{color:#364a5e;background:#f1f3f5;border-color:#d9dfe5}
+.outgoing{background:#eff2f5;border-color:#dce2e8}
+.composer button{background:#40566e}
+.composer button:hover{background:#30465c}
+.trace-meta{grid-template-columns:1fr}
+footer a{margin-left:0}

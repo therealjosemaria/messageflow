@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An interactive work sample exploring a messaging and model-response pipeline.">
+  <meta name="description" content="A WhatsApp messaging and model-response workflow for a civil engineering business.">
   <title>MESSAGEFLOW — messaging pipeline</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
@@ -11,23 +11,22 @@
 <body>
   <header class="topbar">
     <a class="brand" href="/" aria-label="Messageflow home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>MESSAGEFLOW</span></a>
-    <div class="header-right"><span class="header-status">INTERACTIVE WORK SAMPLE</span><a href="https://github.com/therealjosemaria/messageflow">SOURCE <span aria-hidden="true">↗</span></a></div>
+    <div class="header-right"><a href="https://github.com/therealjosemaria/messageflow" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">SOURCE <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <p class="eyebrow"><span></span> MESSAGING / INFERENCE / DELIVERY</p>
+        <p class="eyebrow">MESSAGING / INFERENCE / DELIVERY</p>
         <h1 id="page-title">A closer look at<br><em>the message pipeline.</em></h1>
-        <p class="lede">From customer enquiry to response.</p>
+        <p class="lede">A WhatsApp assistant for a civil engineering business, integrated with its WhatsApp Business and Facebook business accounts.</p>
         <a class="intro-action" href="#sandbox">TRY THE DEMO <span aria-hidden="true">↓</span></a>
       </div>
-      <div class="context"><span class="context-number">01 / OVERVIEW</span><p>Originally built for a real business. This public sandbox uses fictional data.</p></div>
     </section>
 
     <section class="architecture" aria-labelledby="architecture-title">
-      <div class="architecture-head"><div><p class="section-kicker">SYSTEM OVERVIEW</p><h2 id="architecture-title">The original workflow</h2></div><span class="architecture-note">CLIENT DEPLOYMENT</span></div>
-      <ol class="architecture-flow" aria-label="Original system flow">
+      <div class="architecture-head"><div><p class="section-kicker">SYSTEM OVERVIEW</p><h2 id="architecture-title">Workflow</h2></div><span class="architecture-note">CLIENT DEPLOYMENT</span></div>
+      <ol class="architecture-flow" aria-label="Client system flow">
         <li><span>01</span><strong>WhatsApp</strong><small>Customer message</small></li>
         <li><span>02</span><strong>Twilio</strong><small>Messaging channel</small></li>
         <li><span>03</span><strong>API service</strong><small>Request handling</small></li>
@@ -39,11 +38,11 @@
     <section class="workspace" id="sandbox" aria-label="Message sandbox">
       <div class="workspace-head">
         <div><p class="section-kicker">INTERACTIVE WALKTHROUGH</p><h2>Run a request</h2></div>
-        <span class="safe-badge"><span></span> SIMULATED TRANSPORT &amp; RESPONSE</span>
+        <span class="safe-badge">FICTIONAL MESSAGES · SIMULATED CHANNEL · SCRIPTED REPLIES</span>
       </div>
       <div class="workspace-grid">
         <section class="chat-panel" aria-labelledby="chat-title">
-          <div class="panel-head chat-head"><div><p class="panel-kicker">01 / INPUT</p><h3 id="chat-title">Conversation</h3></div><span class="chat-badge">FICTIONAL DATA</span></div>
+          <div class="panel-head chat-head"><div><p class="panel-kicker">01 / INPUT</p><h3 id="chat-title">Conversation</h3></div></div>
           <div class="chat-scroll" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
             <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
           </div>
@@ -59,20 +58,19 @@
               <input id="message-input" name="message" maxlength="500" placeholder="Enter a sample message…" autocomplete="off" required>
               <button id="send-button" type="submit" aria-label="Send message"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.6 20 4l-5.7 16-3-6.2L4 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.8 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </form>
-            <p class="privacy">No WhatsApp message is sent. Responses are scripted.</p>
           </div>
         </section>
         <section class="trace-panel" aria-labelledby="trace-title">
           <div class="panel-head trace-head"><div><p class="panel-kicker">02 / EXECUTION</p><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
           <div class="trace-content">
             <ol id="stages" class="stages" aria-label="Processing stages">
-              <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Simulated messaging transport</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validated and sample context selected</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response; no model call</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Response prepared</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Response returned to this conversation</p></div><span class="stage-indicator">WAITING</span></li>
             </ol>
             <p class="timing-note">Times are offsets from the start of the request.</p>
-            <div id="trace-meta" class="trace-meta"><div><span>TRANSPORT</span><strong id="transport-value">Simulated</strong></div><div><span>RESPONSE SOURCE</span><strong id="model-value">Scripted</strong></div><div><span>REQUEST ID</span><strong id="request-value">—</strong></div></div>
+            <div id="trace-meta" class="trace-meta"><div><span>REQUEST ID</span><strong id="request-value">—</strong></div></div>
             <div class="scenario"><div><p class="trace-heading">Test a failure</p><p class="trace-subtitle">Simulate an unavailable or timed-out model.</p></div><label for="scenario-select">Response scenario</label><select id="scenario-select"><option value="normal">Normal response</option><option value="timeout">Simulated model timeout</option><option value="unavailable">Simulated model unavailable</option></select></div>
             <p id="status-message" class="error" role="status" aria-live="polite"></p>
           </div>
@@ -81,7 +79,7 @@
     </section>
 
     <section class="engineering" id="about" aria-labelledby="engineering-title">
-      <div class="engineering-heading"><div><p class="section-kicker">ORIGINAL SYSTEM / ENGINEERING</p><h2 id="engineering-title">Built to handle the details.</h2></div><a href="https://github.com/therealjosemaria/messageflow">VIEW SANDBOX CODE <span aria-hidden="true">↗</span></a></div>
+      <div class="engineering-heading"><div><p class="section-kicker">CLIENT IMPLEMENTATION</p><h2 id="engineering-title">Backend engineering</h2></div></div>
       <div class="engineering-grid">
         <article><span>01 / SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
         <article><span>02 / VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
@@ -90,9 +88,8 @@
         <article><span>05 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication; ordinary-message suppression has a known gap.</p></article>
         <article><span>06 / OPERATIONS</span><h3>Failure handling</h3><p>Event-linked logs, handoff retries and an attempted alert if all handoffs fail.</p></article>
       </div>
-      <p class="project-note">The original system is described above. This sandbox uses simulated messaging and scripted responses; it does not implement webhook verification or rate limiting. A local exercise demonstrates in-process duplicate handling.</p>
     </section>
   </main>
-  <footer><span class="footer-brand">MESSAGEFLOW</span><p>AN INTERACTIVE ENGINEERING WORK SAMPLE</p><a href="https://github.com/therealjosemaria/messageflow">GITHUB ↗</a><span>BUILT BY JOSÉ MOSCIARO</span></footer>
+  <footer><a href="https://github.com/therealjosemaria/messageflow" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">GITHUB ↗</a></footer>
 </body>
 </html>

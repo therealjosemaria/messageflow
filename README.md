@@ -1,10 +1,10 @@
 # Messageflow
 
-An interactive reconstruction of a WhatsApp assistant built and deployed by
-José Mosciaro for a real business. The historical service connected incoming
-WhatsApp messages through Twilio to a locally hosted language model. This public
-work sample uses fictional products and a separate implementation so reviewers
-can explore the workflow without accessing the client system.
+An interactive reconstruction of a WhatsApp assistant built for a civil
+engineering business. The original integrated the business's Facebook and
+WhatsApp Business accounts and used Twilio to route messages to a locally
+hosted language model. The public demo uses fictional data and a separate
+implementation.
 
 ## Original system
 
@@ -19,7 +19,7 @@ rate-limit state are in memory, not durable or shared across instances.
 
 These describe the original implementation, not features of the public
 simulation. The recovered checkout does not contain the component connecting
-the messaging service to the model; José confirms the end-to-end integration.
+the messaging service to the model.
 
 ## Explore
 
@@ -53,8 +53,7 @@ is operator-controlled, not supplied by visitors; use only a trusted endpoint.
 This reconstruction does not implement or authenticate actual Twilio webhooks,
 durable message delivery, duplicate prevention, a conversation database or
 client-facing transactions. Those are distinct engineering concerns, not claims
-of the sandbox. I built the historical integration; the recovered client checkout
-does not contain its connecting component.
+of the sandbox.
 
 ## Local inference check
 
@@ -111,7 +110,7 @@ delivery and persistent idempotency have not been validated.
 
 ## Project provenance
 
-The historical client system was built and deployed by José. This public code
-is a newly written reconstruction, not a copy of the client's private deployment.
+This public code is a separate reconstruction and does not contain the original
+client deployment.
 No claim of vLLM, GPU infrastructure, commercial WhatsApp delivery by this
 sandbox or live model inference in the default configuration is made.
