@@ -1,5 +1,8 @@
 'use strict';
 
+// Queue analytics calls until Vercel's same-origin script has loaded.
+window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+
 const form = document.querySelector('#message-form');
 const input = document.querySelector('#message-input');
 const send = document.querySelector('#send-button');
@@ -8,6 +11,22 @@ const stageList = document.querySelector('#stages');
 const state = document.querySelector('#trace-state');
 const statusMessage = document.querySelector('#status-message');
 const prompts = [...document.querySelectorAll('[data-prompt]')];
+const scenario = document.querySelector('.scenario');
+const mobileLayout = window.matchMedia('(max-width: 800px)');
+const coarsePointer = window.matchMedia('(pointer: coarse)');
+
+// Keep the same control and selection when switching viewport sizes. On a
+// phone the scenario belongs beside the input, not below the whole trace.
+function placeScenario() {
+  if (mobileLayout.matches) form.before(scenario);
+  else statusMessage.before(scenario);
+}
+placeScenario();
+mobileLayout.addEventListener('change', placeScenario);
+
+function focusInputForKeyboard() {
+  if (!coarsePointer.matches) input.focus();
+}
 
 function addMessage(text, direction) {
   const container = document.createElement('div');
@@ -23,6 +42,22 @@ function addMessage(text, direction) {
   container.append(label, body, time);
   chat.append(container);
   chat.scrollTop = chat.scrollHeight;
+  return container;
+}
+
+// If the composer is still on screen, keep a new reply visible on touch
+// devices without focusing the input or pulling the reader away from the trace.
+function revealMobileReply(message) {
+  if (!mobileLayout.matches || !coarsePointer.matches) return;
+  const viewport = window.visualViewport;
+  const top = viewport?.offsetTop ?? 0;
+  const bottom = top + (viewport?.height ?? window.innerHeight);
+  const composer = form.getBoundingClientRect();
+  if (composer.bottom <= top || composer.top >= bottom) return;
+  const reply = message.getBoundingClientRect();
+  if (reply.top < top || reply.bottom > bottom) {
+    message.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  }
 }
 
 const initialStages = [
@@ -86,7 +121,7 @@ function setBusy(busy) {
 
 prompts.forEach(button => button.addEventListener('click', () => {
   input.value = button.dataset.prompt;
-  input.focus();
+  focusInputForKeyboard();
 }));
 
 form.addEventListener('submit', async event => {
@@ -116,15 +151,15 @@ form.addEventListener('submit', async event => {
     if (!response.ok) throw new Error(typeof data.error === 'string' ? data.error : `Request failed (${response.status}).`);
     if (typeof data.reply !== 'string') throw new Error('The service returned an incomplete response.');
     renderTrace(data);
-    addMessage(data.reply, 'incoming');
+    revealMobileReply(addMessage(data.reply, 'incoming'));
   } catch (error) {
     stageList.firstElementChild.className = 'stage error';
     stageList.firstElementChild.querySelector('.stage-indicator').textContent = 'ERROR';
     setTraceState('UNAVAILABLE');
     statusMessage.textContent = error.name === 'AbortError' ? 'The request timed out. Please try again.' : error.message || 'The service is unavailable. Please try again.';
-    addMessage('The sandbox could not complete that request. Please try again.', 'incoming');
+    revealMobileReply(addMessage('The sandbox could not complete that request. Please try again.', 'incoming'));
   } finally {
     setBusy(false);
-    input.focus();
+    focusInputForKeyboard();
   }
 });

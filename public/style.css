@@ -65,3 +65,38 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .engineering-grid article>span,.try-label,.panel-kicker,.message-label,.safe-badge,.trace-meta span{font-size:10px}
 @media(max-width:400px){footer .footer-brand{font-size:12px;letter-spacing:.5px}}
 .scenario label:first-child{margin-top:0}
+
+/* A single continuous sequence and an input-first demo on smaller screens. */
+@media(max-width:800px){
+  .architecture{padding:20px 22px}
+  .architecture-flow{display:block;padding:0}
+  .architecture-flow li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:baseline;column-gap:12px;position:relative;border:0;padding:0 0 18px 24px}
+  .architecture-flow li:last-child{padding-bottom:0}
+  .architecture-flow li::before{content:"";position:absolute;z-index:1;top:6px;left:0;width:9px;height:9px;border-radius:50%;background:#bdc9d8}
+  .architecture-flow li:not(:last-child)::after,.architecture-flow li:nth-child(3)::after,.architecture-flow li:nth-child(even)::after{content:"";display:block;position:absolute;left:4px;right:auto;top:10px;bottom:-1px;width:1px;padding:0;background:#718299}
+  .architecture-flow li strong{font-size:14px;line-height:1.4}
+  .architecture-flow li small{margin:0;text-align:right;line-height:1.4}
+
+  .workspace-head{padding:20px}
+  .workspace-head h2{font-size:18px}
+  .chat-panel{border-right:0;border-bottom:0}
+  .panel-head{height:auto;min-height:56px;padding:14px 20px}
+  .chat-scroll{min-height:0;max-height:min(42vh,340px);padding:16px 20px;gap:12px;overscroll-behavior:contain}
+  .message{max-width:92%;font-size:14px;scroll-margin-block:16px}
+  .composer-wrap{margin-top:0;padding:18px 20px 20px}
+  .prompts{margin-bottom:16px}
+  .prompts button{min-height:44px}
+  .scenario{margin:12px 0 14px;padding:0;border:0}
+  .scenario label,.scenario label:first-child{font-size:12px;margin:0 0 6px}
+  .scenario select{font-size:16px;min-height:44px}
+  .composer input{font-size:16px}
+  .composer button{width:44px;height:44px}
+  .trace-head{border-top:1px solid var(--line)}
+  .trace-content{padding:18px 20px 22px}
+  .stage{display:grid;grid-template-columns:31px minmax(0,1fr);column-gap:10px;row-gap:3px;min-height:0;padding:0 0 16px}
+  .stage:last-child{padding-bottom:0}
+  .stage-marker{grid-column:1;grid-row:1 / span 2}
+  .stage-body{grid-column:2;grid-row:1}
+  .stage-indicator{grid-column:2;grid-row:2;padding:0;font-size:10px;white-space:normal}
+  .timing-note{margin:14px 0 12px}
+}
