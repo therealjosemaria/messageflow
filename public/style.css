@@ -115,3 +115,11 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .scenario-choices input:disabled+span{opacity:.55;cursor:wait}
 @media(max-width:800px){.scenario-options legend{font-size:12px}.scenario-choices span{font-size:13px}}
 .composer-wrap .scenario{margin:0 0 18px;padding:0;border:0}
+
+/* Present the architecture first and keep the scenario with the demo title. */
+.architecture{margin-bottom:0}
+.architecture + .engineering{padding-top:48px}
+.workspace-head{display:block}
+.workspace-head .scenario{max-width:380px;margin:16px 0 0;padding:0;border:0}
+.workspace{margin-bottom:78px}
+@media(max-width:800px){.architecture + .engineering{padding-top:40px}.workspace-head .scenario{max-width:none}.workspace{margin-bottom:56px}}

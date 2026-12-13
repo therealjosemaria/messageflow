@@ -33,9 +33,32 @@
       </ol>
     </section>
 
+    <section class="engineering" id="about" aria-labelledby="engineering-title">
+      <div class="engineering-heading"><div><h2 id="engineering-title">Backend engineering</h2></div></div>
+      <div class="engineering-grid">
+        <article><span>SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
+        <article><span>VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
+        <article><span>STATE</span><h3>Session lifecycle</h3><p>In-memory conversation state with expiry and periodic cleanup.</p></article>
+        <article><span>TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
+        <article><span>DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication; ordinary-message suppression has a known gap.</p></article>
+        <article><span>HANDOFF</span><h3>Human handoff</h3><p>Customers can request sales follow-up; the notification includes available quote details.</p></article>
+        <article><span>STARTUP</span><h3>Startup checks</h3><p>Required configuration and messaging templates checked before startup.</p></article>
+        <article><span>OBSERVABILITY</span><h3>Event logging</h3><p>Event IDs link routing, validation and failure logs.</p></article>
+        <article><span>RECOVERY</span><h3>Failure handling</h3><p>Handoff retries and an attempted alert if all handoffs fail.</p></article>
+      </div>
+      <div class="design-options" aria-labelledby="design-options-title">
+        <h3 id="design-options-title">Scaling options</h3>
+        <div class="engineering-grid">
+          <article><span>RESILIENCE</span><h3>Failover</h3><p>A second local or cloud deployment can improve availability, at additional cost and complexity.</p></article>
+          <article><span>DELIVERY</span><h3>Durable queue</h3><p>A queue such as Amazon SQS can buffer work and support retries; consumers still need idempotency.</p></article>
+          <article><span>CAPACITY</span><h3>Performance and scale</h3><p>Load-test representative traffic, then add capacity or Redis caching where it helps.</p></article>
+        </div>
+      </div>
+    </section>
     <section class="workspace" id="sandbox" aria-label="Message sandbox">
       <div class="workspace-head">
         <div><p class="section-kicker">INTERACTIVE DEMO</p><h2>Run a request</h2></div>
+        <div class="scenario"><fieldset class="scenario-options"><legend>Response scenario</legend><div class="scenario-choices"><label><input type="radio" name="scenario" value="normal" checked><span>Normal response</span></label><label><input type="radio" name="scenario" value="unavailable"><span>Model unavailable</span></label></div></fieldset></div>
       </div>
       <div class="workspace-grid">
         <section class="chat-panel" aria-labelledby="chat-title">
@@ -44,7 +67,6 @@
             <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
           </div>
           <div class="composer-wrap">
-            <div class="scenario"><fieldset class="scenario-options"><legend>Response scenario</legend><div class="scenario-choices"><label><input type="radio" name="scenario" value="normal" checked><span>Normal response</span></label><label><input type="radio" name="scenario" value="unavailable"><span>Model unavailable</span></label></div></fieldset></div>
             <p class="try-label">EXAMPLE REQUESTS</p>
             <div class="prompts" aria-label="Example messages">
               <button type="button" data-prompt="What products are available?">Products</button>
@@ -74,28 +96,6 @@
       </div>
     </section>
 
-    <section class="engineering" id="about" aria-labelledby="engineering-title">
-      <div class="engineering-heading"><div><h2 id="engineering-title">Backend engineering</h2></div></div>
-      <div class="engineering-grid">
-        <article><span>SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
-        <article><span>VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
-        <article><span>STATE</span><h3>Session lifecycle</h3><p>In-memory conversation state with expiry and periodic cleanup.</p></article>
-        <article><span>TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
-        <article><span>DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication; ordinary-message suppression has a known gap.</p></article>
-        <article><span>HANDOFF</span><h3>Human handoff</h3><p>Customers can request sales follow-up; the notification includes available quote details.</p></article>
-        <article><span>STARTUP</span><h3>Startup checks</h3><p>Required configuration and messaging templates checked before startup.</p></article>
-        <article><span>OBSERVABILITY</span><h3>Event logging</h3><p>Event IDs link routing, validation and failure logs.</p></article>
-        <article><span>RECOVERY</span><h3>Failure handling</h3><p>Handoff retries and an attempted alert if all handoffs fail.</p></article>
-      </div>
-      <div class="design-options" aria-labelledby="design-options-title">
-        <h3 id="design-options-title">Scaling options</h3>
-        <div class="engineering-grid">
-          <article><span>RESILIENCE</span><h3>Failover</h3><p>A second local or cloud deployment can improve availability, at additional cost and complexity.</p></article>
-          <article><span>DELIVERY</span><h3>Durable queue</h3><p>A queue such as Amazon SQS can buffer work and support retries; consumers still need idempotency.</p></article>
-          <article><span>CAPACITY</span><h3>Performance and scale</h3><p>Load-test representative traffic, then add capacity or Redis caching where it helps.</p></article>
-        </div>
-      </div>
-    </section>
   </main>
   <footer>
     <span class="footer-brand">MESSAGEFLOW</span>
