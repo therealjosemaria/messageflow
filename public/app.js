@@ -72,7 +72,7 @@ function stageElement(index, name, description, stageStatus = '', indicator = 'W
   marker.append(number);
   const body = document.createElement('div');
   body.className = 'stage-body';
-  const title = document.createElement('h3');
+  const title = document.createElement('h4');
   title.textContent = name;
   const detail = document.createElement('p');
   detail.textContent = description;

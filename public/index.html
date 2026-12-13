@@ -46,13 +46,13 @@
         <article><span>OBSERVABILITY</span><h3>Event logging</h3><p>Event IDs link routing, validation and failure logs.</p></article>
         <article><span>RECOVERY</span><h3>Failure handling</h3><p>Handoff retries and an attempted alert if all handoffs fail.</p></article>
       </div>
-      <div class="design-options" aria-labelledby="design-options-title">
-        <h3 id="design-options-title">Scaling options</h3>
-        <div class="engineering-grid">
-          <article><span>RESILIENCE</span><h3>Failover</h3><p>A second local or cloud deployment can improve availability, at additional cost and complexity.</p></article>
-          <article><span>DELIVERY</span><h3>Durable queue</h3><p>A queue such as Amazon SQS can buffer work and support retries; consumers still need idempotency.</p></article>
-          <article><span>CAPACITY</span><h3>Performance and scale</h3><p>Load-test representative traffic, then add capacity or Redis caching where it helps.</p></article>
-        </div>
+    </section>
+    <section class="design-options" aria-labelledby="design-options-title">
+      <h2 id="design-options-title">Scaling options</h2>
+      <div class="engineering-grid">
+        <article><span>RESILIENCE</span><h3>Failover</h3><p>A second local or cloud deployment can improve availability, at additional cost and complexity.</p></article>
+        <article><span>DELIVERY</span><h3>Durable queue</h3><p>A queue such as Amazon SQS can buffer work and support retries; consumers still need idempotency.</p></article>
+        <article><span>CAPACITY</span><h3>Performance and scale</h3><p>Load-test representative traffic, then add capacity or Redis caching where it helps.</p></article>
       </div>
     </section>
     <section class="demo-section" id="sandbox" aria-labelledby="demo-title">
@@ -82,10 +82,10 @@
             <div class="panel-head trace-head"><div><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
             <div class="trace-content">
               <ol id="stages" class="stages" aria-label="Processing stages">
-                <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
-                <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validation and catalogue context</p></div><span class="stage-indicator">WAITING</span></li>
-                <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response</p></div><span class="stage-indicator">WAITING</span></li>
-                <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Reply to browser</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h4>Message received</h4><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h4>Request prepared</h4><p>Message validation and catalogue context</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h4>Assistant response</h4><p>Scripted response</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h4>Reply returned</h4><p>Reply to browser</p></div><span class="stage-indicator">WAITING</span></li>
               </ol>
               <p class="timing-note">Times are offsets from the start of the request.</p>
               <p id="status-message" class="error" role="status" aria-live="polite"></p>
