@@ -93,11 +93,14 @@ function resetTrace() {
 function renderTrace(data) {
   const stages = Array.isArray(data.stages) ? data.stages : [];
   const showMeasured = data.model === 'Live model' || data.model === 'Live model unavailable';
+  const showExamples = data.model === 'Simulated response' && stages.length === 4 && stages[2].status === 'simulated';
+  const exampleTimes = [120, 25, 750, 140];
   timingNote.textContent = 'Elapsed from request start';
   timingNote.hidden = !showMeasured;
   if (stages.length) stageList.replaceChildren(...stages.map((stage, index) => {
     const stageStatus = ['complete', 'simulated', 'error'].includes(stage.status) ? stage.status : 'complete';
-    const duration = showMeasured && Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
+    const duration = showExamples ? ` · ~${exampleTimes[index]} ms example` :
+      showMeasured && Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
     const name = stage.name === 'Model response' ? 'Assistant response' : String(stage.name || 'Processing');
     return stageElement(index, name, String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
   }));
