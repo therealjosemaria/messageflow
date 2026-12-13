@@ -73,7 +73,7 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
   .architecture-flow li{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:baseline;column-gap:12px;position:relative;border:0;padding:0 0 18px 24px}
   .architecture-flow li:last-child{padding-bottom:0}
   .architecture-flow li::before{content:"";position:absolute;z-index:1;top:6px;left:0;width:9px;height:9px;border-radius:0;background:#bdc9d8}
-  .architecture-flow li:not(:last-child)::after,.architecture-flow li:nth-child(3)::after,.architecture-flow li:nth-child(even)::after{content:"";display:block;position:absolute;left:4px;right:auto;top:10px;bottom:-1px;width:1px;padding:0;background:#718299}
+  .architecture-flow li:not(:last-child)::after{content:"↓";display:flex;align-items:center;justify-content:center;position:absolute;left:0;right:auto;top:10px;bottom:-1px;width:9px;padding:0;background:linear-gradient(90deg,transparent 4px,#718299 4px,#718299 5px,transparent 5px);color:#c1c8d0;font:14px/1 system-ui,sans-serif}
   .architecture-flow li strong{font-size:14px;line-height:1.4}
   .architecture-flow li small{margin:0;text-align:right;line-height:1.4}
 
@@ -153,8 +153,3 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .composer-wrap{border-top:1px solid #e7e9ec;background:#fff}
 .prompts button{background:#f4f6f8;border-color:#e3e6ea;color:#4e5865}
 .prompts button:hover{background:#edf2f7;border-color:#c8d3df;color:#244d7c}
-
-/* A restrained accent links the two steps in the optional AI route. */
-.architecture-branch-note{margin:22px 0 0;color:#c1c8d0;font-size:12px;line-height:1.5}
-@media(min-width:801px){.architecture-flow .optional-step{border-top-color:#a4b9cf}}
-@media(max-width:800px){.architecture-flow .optional-step::before{background:#a4b9cf}}
