@@ -102,7 +102,6 @@ function renderTrace(data) {
 function setBusy(busy) {
   input.disabled = busy;
   send.disabled = busy;
-  document.querySelectorAll('input[name="scenario"]').forEach(option => { option.disabled = busy; });
   prompts.forEach(button => { button.disabled = busy; });
   send.setAttribute('aria-busy', String(busy));
 }
@@ -116,7 +115,6 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message) return;
-  const scenario = document.querySelector('input[name="scenario"]:checked').value;
   addMessage(message, 'outgoing');
   input.value = '';
   statusMessage.textContent = '';
@@ -132,7 +130,7 @@ form.addEventListener('submit', async event => {
     try {
       response = await fetch('/api/message', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message, scenario }), signal: controller.signal,
+        body: JSON.stringify({ message }), signal: controller.signal,
       });
     } finally { clearTimeout(timer); }
     const data = await response.json().catch(() => ({}));

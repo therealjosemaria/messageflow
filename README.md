@@ -34,12 +34,11 @@ of the deployed client system or public demo.
 ## Explore
 
 Enter a sample customer enquiry and follow its journey through transport,
-validation, response and delivery. Select the unavailable scenario to see
-how the system responds when the assistant cannot answer.
+validation, response and delivery.
 
 The browser simulates the messaging channel: it does not send WhatsApp messages
 or call Twilio. In the default configuration responses are scripted; the response
-source and simulated failures are explicitly marked in the interface. No real
+source is marked in the interface. No real
 customer information or original client code is included. Please use fictional
 messages. Requests are not intentionally persisted by the application; hosting
 infrastructure may retain operational request metadata.
