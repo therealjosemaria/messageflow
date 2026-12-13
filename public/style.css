@@ -124,9 +124,9 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 }
 
 /* The project description leads into the pipeline and its peer sections. */
-.intro{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1fr;gap:0;align-items:start;margin:48px 0 64px;padding:72px 56px;background:#e9edf1;border:1px solid #dde3e9;border-radius:9px}
+.intro{position:relative;isolation:isolate;overflow:hidden;grid-template-columns:1fr;gap:0;align-items:start;margin:48px 0 64px;padding:72px 56px;background:linear-gradient(180deg,transparent 50%,#f4f4f2 100%),linear-gradient(105deg,#e7ecf1 0%,#edf0f2 55%,#f4f4f2 100%)}
 .intro-copy{position:relative;max-width:900px}
-.intro-pattern{position:absolute;z-index:-1;right:12px;top:50%;width:min(34%,400px);height:auto;transform:translateY(-50%);stroke:#a5b4c3;stroke-width:1.5;opacity:.3;pointer-events:none}
+.intro-pattern{position:absolute;z-index:-1;right:12px;top:50%;width:min(34%,400px);height:auto;transform:translateY(-50%);stroke:#91a2b5;stroke-width:1.5;opacity:.26;pointer-events:none;mask-image:linear-gradient(to right,transparent,#000 35%,#000 75%,transparent)}
 .intro h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(44px,4.8vw,66px);font-weight:400;line-height:1.16;letter-spacing:-.8px}
 .pipeline-section>h2{margin-bottom:32px}
 .pipeline-section + .engineering{padding-top:48px}
