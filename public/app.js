@@ -114,7 +114,7 @@ function renderTrace(data) {
 function setBusy(busy) {
   input.disabled = busy;
   send.disabled = busy;
-  document.querySelector('#scenario-select').disabled = busy;
+  document.querySelectorAll('input[name="scenario"]').forEach(option => { option.disabled = busy; });
   prompts.forEach(button => { button.disabled = busy; });
   send.setAttribute('aria-busy', String(busy));
 }
@@ -128,7 +128,7 @@ form.addEventListener('submit', async event => {
   event.preventDefault();
   const message = input.value.trim();
   if (!message) return;
-  const scenario = document.querySelector('#scenario-select').value;
+  const scenario = document.querySelector('input[name="scenario"]:checked').value;
   addMessage(message, 'outgoing');
   input.value = '';
   statusMessage.textContent = '';

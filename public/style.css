@@ -100,3 +100,17 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
   .stage-indicator{grid-column:2;grid-row:2;padding:0;font-size:10px;white-space:normal}
   .timing-note{margin:14px 0 12px}
 }
+
+/* In-page radio choices avoid a browser-controlled mobile select overlay. */
+.scenario-options{min-width:0;margin:0;padding:0;border:0}
+.scenario-options legend{padding:0;margin:0 0 7px;font-size:10px;font-weight:650;color:#626770}
+.scenario-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #d8dadd;border-radius:6px;overflow:hidden}
+.scenario .scenario-choices label,.scenario .scenario-choices label:first-child{position:relative;display:block;margin:0;cursor:pointer}
+.scenario-choices label+label{border-left:1px solid #d8dadd}
+.scenario-choices input{position:absolute;width:1px;height:1px;opacity:0}
+.scenario-choices span{min-height:44px;padding:8px 10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;line-height:1.3;font-weight:500;color:#52565d;background:#fff}
+.scenario-choices input:checked+span{background:#e8edf3;color:#243b54;font-weight:700}
+.scenario-choices input:checked+span::before{content:'✓';margin-right:6px;font-weight:700}
+.scenario-choices input:focus-visible+span{outline:3px solid #28558f;outline-offset:-3px}
+.scenario-choices input:disabled+span{opacity:.55;cursor:wait}
+@media(max-width:800px){.scenario-options legend{font-size:12px}.scenario-choices span{font-size:13px}}
