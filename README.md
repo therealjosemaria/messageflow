@@ -47,9 +47,9 @@ infrastructure may retain operational request metadata.
 
 Browser → `POST /api/message` → request validation and fictional catalogue →
 response adapter → reply and stage trace. The HTTP API is a Vercel Function.
-In the scripted demo, stage times are illustrative examples, not measured network
-or model latency. With a configured live model, displayed times are elapsed
-milliseconds from the start of processing, not separate stage measurements.
+The scripted demo does not display stage times. With a configured live model,
+displayed times are elapsed milliseconds from the start of processing, not
+separate stage measurements.
 
 The live adapter can call an operator-configured OpenAI-compatible chat-completions
 endpoint using a secret, a request timeout and an output-token cap. It reports

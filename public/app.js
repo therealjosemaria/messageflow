@@ -92,17 +92,12 @@ function resetTrace() {
 
 function renderTrace(data) {
   const stages = Array.isArray(data.stages) ? data.stages : [];
-  // These are illustrative per-stage durations, not measurements of the demo.
-  // The model figure is informed by a single local end-to-end check, not a benchmark.
-  const illustrative = data.model === 'Simulated response' && stages.length === 4 && stages[2].status === 'simulated';
-  const exampleStageTimes = [120, 25, 5800, 140];
-  const showMeasured = !illustrative && data.model !== 'Simulated response';
-  timingNote.textContent = illustrative ? 'Illustrative stage times' : 'Elapsed from request start';
-  timingNote.hidden = !illustrative && !showMeasured;
+  const showMeasured = data.model === 'Live model' || data.model === 'Live model unavailable';
+  timingNote.textContent = 'Elapsed from request start';
+  timingNote.hidden = !showMeasured;
   if (stages.length) stageList.replaceChildren(...stages.map((stage, index) => {
     const stageStatus = ['complete', 'simulated', 'error'].includes(stage.status) ? stage.status : 'complete';
-    const duration = illustrative ? ` · ~${exampleStageTimes[index]} ms` :
-      showMeasured && Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
+    const duration = showMeasured && Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
     const name = stage.name === 'Model response' ? 'Assistant response' : String(stage.name || 'Processing');
     return stageElement(index, name, String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
   }));
