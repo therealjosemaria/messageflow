@@ -122,3 +122,13 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
   .engineering-grid,.design-options .engineering-grid{margin-top:24px}
   .demo-section>h2{margin-bottom:24px}
 }
+
+/* A concise outcome sits beside the existing introduction, without a second diagram. */
+.intro{grid-template-columns:minmax(0,1fr) 250px;gap:56px;align-items:end}
+.intro-copy{max-width:none}
+.intro-outcome{max-width:250px;margin:0;padding-top:14px;border-top:1px solid #c9cdd2;color:#555f6c;font-size:14px;line-height:1.6}
+@media(min-width:801px){.intro h1{font-size:clamp(40px,5.7vw,76px)}}
+@media(max-width:800px){
+  .intro{grid-template-columns:1fr;gap:14px}
+  .intro-outcome{max-width:none;padding:0;border:0}
+}
