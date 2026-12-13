@@ -26,7 +26,7 @@
         <path d="M48 204h106M48 220h64"/>
       </svg>
       <div class="intro-copy">
-        <h1 id="page-title">A messaging platform integration powered by a local model.</h1>
+        <h1 id="page-title">A WhatsApp assistant with optional local AI</h1>
       </div>
     </section>
 
@@ -35,11 +35,12 @@
       <div class="architecture">
         <ol class="architecture-flow" aria-label="Client system flow">
           <li><strong>WhatsApp</strong><small>Customer message</small></li>
-          <li><strong>Twilio</strong><small>Messaging channel</small></li>
-          <li><strong>API service</strong><small>Request handling</small></li>
-          <li><strong>Qwen2.5 1.5B</strong><small>Instruct model · llama.cpp on Pi</small></li>
-          <li><strong>Reply</strong><small>Back to customer</small></li>
+          <li><strong>Twilio</strong><small>Standard replies &amp; catalogue</small></li>
+          <li class="optional-step"><strong>API service</strong><small>Optional AI route</small></li>
+          <li class="optional-step"><strong>Qwen</strong><small>Local model on Raspberry Pi</small></li>
+          <li><strong>WhatsApp</strong><small>Reply via Twilio</small></li>
         </ol>
+        <p class="architecture-branch-note">Standard replies skip the API and model.</p>
       </div>
     </section>
 

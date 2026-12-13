@@ -153,3 +153,8 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .composer-wrap{border-top:1px solid #e7e9ec;background:#fff}
 .prompts button{background:#f4f6f8;border-color:#e3e6ea;color:#4e5865}
 .prompts button:hover{background:#edf2f7;border-color:#c8d3df;color:#244d7c}
+
+/* A restrained accent links the two steps in the optional AI route. */
+.architecture-branch-note{margin:22px 0 0;color:#c1c8d0;font-size:12px;line-height:1.5}
+@media(min-width:801px){.architecture-flow .optional-step{border-top-color:#a4b9cf}}
+@media(max-width:800px){.architecture-flow .optional-step::before{background:#a4b9cf}}
