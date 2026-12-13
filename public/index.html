@@ -30,7 +30,7 @@
         <li><span>01</span><strong>WhatsApp</strong><small>Customer message</small></li>
         <li><span>02</span><strong>Twilio</strong><small>Messaging channel</small></li>
         <li><span>03</span><strong>API service</strong><small>Request handling</small></li>
-        <li><span>04</span><strong>Local model</strong><small>Response generation</small></li>
+        <li><span>04</span><strong>Qwen2.5 1.5B</strong><small>Instruct · llama.cpp</small></li>
         <li><span>05</span><strong>Reply</strong><small>Back to customer</small></li>
       </ol>
     </section>
@@ -83,8 +83,11 @@
       <div class="engineering-heading"><div><p class="section-kicker">ORIGINAL SYSTEM / ENGINEERING</p><h2 id="engineering-title">Built to handle the details.</h2></div><a href="https://github.com/therealjosemaria/messageflow">VIEW SANDBOX CODE <span aria-hidden="true">↗</span></a></div>
       <div class="engineering-grid">
         <article><span>01 / SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
-        <article><span>02 / TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
-        <article><span>03 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication logic; suppression behavior is under review.</p></article>
+        <article><span>02 / VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
+        <article><span>03 / STATE</span><h3>Session lifecycle</h3><p>In-memory conversation state with expiry and periodic cleanup.</p></article>
+        <article><span>04 / TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
+        <article><span>05 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication logic; suppression behavior is under review.</p></article>
+        <article><span>06 / OPERATIONS</span><h3>Failure handling</h3><p>Event-linked logs, handoff retries and an attempted alert if all handoffs fail.</p></article>
       </div>
       <p class="project-note">These details describe the original implementation. This public reconstruction simulates transport and responses; it does not implement the original webhook verification or rate limiting. A separate local exercise demonstrates in-process duplicate handling.</p>
     </section>

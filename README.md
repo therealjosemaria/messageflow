@@ -6,6 +6,21 @@ WhatsApp messages through Twilio to a locally hosted language model. This public
 work sample uses fictional products and a separate implementation so reviewers
 can explore the workflow without accessing the client system.
 
+## Original system
+
+The original assistant used Qwen2.5 1.5B Instruct with llama.cpp. Its recovered
+local runner specifies a Q4_K_M GGUF model. The messaging service includes
+Twilio signature checks, input validation, in-memory session expiry, per-session
+rate limiting, event-linked logs, and a retry and alert path for failed handoffs.
+It also contains MessageSid deduplication logic; review of the recovered code
+found that ordinary messages recorded without a response key can be treated as
+cache misses, so reliable duplicate suppression is not established. Session and
+rate-limit state are in memory, not durable or shared across instances.
+
+These describe the original implementation, not features of the public
+simulation. The recovered checkout does not contain the component connecting
+the messaging service to the model; José confirms the end-to-end integration.
+
 ## Explore
 
 Enter a sample customer enquiry and follow its journey through transport,
@@ -31,7 +46,7 @@ endpoint using a secret, a request timeout and an output-token cap. It reports
 failure explicitly; it never silently presents a scripted answer as a model answer.
 The supplied configuration uses scripted responses. Live inference is **not
 configured or validated on the public deployment**. Before exposing it publicly,
-add shared rate/concurrency limits and provider spending limits, secure and test
+add shared rate/concurrency limits and, if applicable, provider spending limits, secure and test
 the model gateway, and verify the actual endpoint and latency. URL configuration
 is operator-controlled, not supplied by visitors; use only a trusted endpoint.
 
