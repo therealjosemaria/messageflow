@@ -99,10 +99,11 @@ function renderTrace(data) {
   timingNote.hidden = !showMeasured;
   if (stages.length) stageList.replaceChildren(...stages.map((stage, index) => {
     const stageStatus = ['complete', 'simulated', 'error'].includes(stage.status) ? stage.status : 'complete';
-    const duration = showExamples ? ` · ~${exampleTimes[index]} ms example` :
-      showMeasured && Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
+    const duration = showExamples ? `~${exampleTimes[index]} ms` :
+      showMeasured && Number.isFinite(stage.duration_ms) ? `+${Math.round(stage.duration_ms)} ms` : '';
     const name = stage.name === 'Model response' ? 'Assistant response' : String(stage.name || 'Processing');
-    return stageElement(index, name, String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
+    const detail = showExamples && stage.name === 'Model response' ? 'Scripted response' : String(stage.detail || '');
+    return stageElement(index, name, detail, stageStatus, duration);
   }));
   setTraceState(stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE');
 }
