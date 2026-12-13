@@ -104,3 +104,7 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 .workspace-head{display:block}
 .workspace{margin-bottom:78px}
 @media(max-width:800px){.architecture + .engineering{padding-top:40px}.workspace{margin-bottom:56px}}
+
+/* Section heading sits outside the demo card, matching the engineering hierarchy. */
+.demo-section>h2{font-size:30px;letter-spacing:-1.1px;font-weight:650;margin:0 0 32px}
+@media(max-width:800px){.demo-section>h2{font-size:26px;margin-bottom:24px}}

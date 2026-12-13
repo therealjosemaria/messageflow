@@ -55,43 +55,43 @@
         </div>
       </div>
     </section>
-    <section class="workspace" id="sandbox" aria-label="Message sandbox">
-      <div class="workspace-head">
-        <div><h2>Run a demo request</h2></div>
-      </div>
-      <div class="workspace-grid">
-        <section class="chat-panel" aria-labelledby="chat-title">
-          <div class="panel-head chat-head"><div><h3 id="chat-title">Conversation</h3></div></div>
-          <div class="chat-scroll" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
-            <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
-          </div>
-          <div class="composer-wrap">
-            <p class="try-label">EXAMPLE REQUESTS</p>
-            <div class="prompts" aria-label="Example messages">
-              <button type="button" data-prompt="What products are available?">Products</button>
-              <button type="button" data-prompt="How much is a notebook?">Notebook price</button>
-              <button type="button" data-prompt="How does delivery work?">Delivery</button>
+    <section class="demo-section" id="sandbox" aria-labelledby="demo-title">
+      <h2 id="demo-title">Run a demo request</h2>
+      <div class="workspace">
+        <div class="workspace-grid">
+          <section class="chat-panel" aria-labelledby="chat-title">
+            <div class="panel-head chat-head"><div><h3 id="chat-title">Conversation</h3></div></div>
+            <div class="chat-scroll" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
+              <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
             </div>
-            <form id="message-form" class="composer">
-              <label class="sr-only" for="message-input">Your sample message</label>
-              <input id="message-input" name="message" maxlength="600" placeholder="Type a message…" autocomplete="off" required>
-              <button id="send-button" type="submit" aria-label="Send message"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.6 20 4l-5.7 16-3-6.2L4 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.8 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-            </form>
-          </div>
-        </section>
-        <section class="trace-panel" aria-labelledby="trace-title">
-          <div class="panel-head trace-head"><div><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
-          <div class="trace-content">
-            <ol id="stages" class="stages" aria-label="Processing stages">
-              <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validation and catalogue context</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Reply to browser</p></div><span class="stage-indicator">WAITING</span></li>
-            </ol>
-            <p class="timing-note">Times are offsets from the start of the request.</p>
-            <p id="status-message" class="error" role="status" aria-live="polite"></p>
-          </div>
-        </section>
+            <div class="composer-wrap">
+              <p class="try-label">EXAMPLE REQUESTS</p>
+              <div class="prompts" aria-label="Example messages">
+                <button type="button" data-prompt="What products are available?">Products</button>
+                <button type="button" data-prompt="How much is a notebook?">Notebook price</button>
+                <button type="button" data-prompt="How does delivery work?">Delivery</button>
+              </div>
+              <form id="message-form" class="composer">
+                <label class="sr-only" for="message-input">Your sample message</label>
+                <input id="message-input" name="message" maxlength="600" placeholder="Type a message…" autocomplete="off" required>
+                <button id="send-button" type="submit" aria-label="Send message"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.6 20 4l-5.7 16-3-6.2L4 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.8 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+              </form>
+            </div>
+          </section>
+          <section class="trace-panel" aria-labelledby="trace-title">
+            <div class="panel-head trace-head"><div><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state" aria-live="polite">READY</span></div>
+            <div class="trace-content">
+              <ol id="stages" class="stages" aria-label="Processing stages">
+                <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Browser message</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validation and catalogue context</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response</p></div><span class="stage-indicator">WAITING</span></li>
+                <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Reply to browser</p></div><span class="stage-indicator">WAITING</span></li>
+              </ol>
+              <p class="timing-note">Times are offsets from the start of the request.</p>
+              <p id="status-message" class="error" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
       </div>
     </section>
 
