@@ -3,76 +3,92 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore the flow behind a messaging assistant using a simulated conversation and scripted responses.">
-  <title>Messageflow — interactive sandbox</title>
+  <meta name="description" content="An interactive work sample exploring a messaging and model-response pipeline.">
+  <title>MESSAGEFLOW — messaging pipeline</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/app.js" defer></script>
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="/" aria-label="Messageflow home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>messageflow</span></a>
-    <div class="header-right"><span class="header-status"><i></i> Interactive sandbox</span><a href="#about">About this project</a></div>
+    <a class="brand" href="/" aria-label="Messageflow home"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><span>MESSAGEFLOW</span></a>
+    <div class="header-right"><span class="header-status">INTERACTIVE WORK SAMPLE</span><a href="https://github.com/therealjosemaria/messageflow">SOURCE <span aria-hidden="true">↗</span></a></div>
   </header>
 
   <main>
-    <section class="intro">
-      <div>
-        <p class="eyebrow"><span></span> ENGINEERING WORK SAMPLE</p>
-        <h1>A message, <em>all the way through.</em></h1>
-        <p class="lede">Explore a reconstructed messaging workflow, from a simulated customer message to a response.</p>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-copy">
+        <p class="eyebrow"><span></span> MESSAGING / INFERENCE / DELIVERY</p>
+        <h1 id="page-title">A closer look at<br><em>the message pipeline.</em></h1>
+        <p class="lede">An interactive reconstruction of a client messaging system, from enquiry to reply.</p>
       </div>
-      <div class="context"><span class="context-icon" aria-hidden="true">↗</span><p>Based on a WhatsApp assistant built and deployed for a real business. This sandbox reconstructs the workflow with fictional data.</p></div>
+      <div class="context"><span class="context-number">01 / OVERVIEW</span><p>Originally built for a real business. This public sandbox uses fictional data.</p></div>
+    </section>
+
+    <section class="architecture" aria-labelledby="architecture-title">
+      <div class="architecture-head"><div><p class="section-kicker">SYSTEM OVERVIEW</p><h2 id="architecture-title">The original workflow</h2></div><span class="architecture-note">CLIENT DEPLOYMENT</span></div>
+      <ol class="architecture-flow" aria-label="Original system flow">
+        <li><span>01</span><strong>WhatsApp</strong><small>Customer message</small></li>
+        <li><span>02</span><strong>Twilio</strong><small>Messaging channel</small></li>
+        <li><span>03</span><strong>API service</strong><small>Request handling</small></li>
+        <li><span>04</span><strong>Local model</strong><small>Response generation</small></li>
+        <li><span>05</span><strong>Reply</strong><small>Back to customer</small></li>
+      </ol>
     </section>
 
     <section class="workspace" aria-label="Message sandbox">
       <div class="workspace-head">
-        <div><div class="workspace-title"><span class="spark" aria-hidden="true">✳</span> Interactive sandbox</div><p>Send a message and follow its path.</p></div>
-        <span class="safe-badge"><span></span> SIMULATED MESSAGING</span>
+        <div><p class="section-kicker">INTERACTIVE WALKTHROUGH</p><h2>Run a request</h2></div>
+        <span class="safe-badge"><span></span> SIMULATED TRANSPORT &amp; RESPONSE</span>
       </div>
-
       <div class="workspace-grid">
         <section class="chat-panel" aria-labelledby="chat-title">
-          <div class="panel-head chat-head"><div class="avatar" aria-hidden="true">M</div><div><h2 id="chat-title">Customer conversation</h2><p>Sample business · fictional catalogue</p></div><span class="chat-badge">SANDBOX</span></div>
+          <div class="panel-head chat-head"><div><p class="panel-kicker">01 / INPUT</p><h3 id="chat-title">Conversation</h3></div><span class="chat-badge">FICTIONAL DATA</span></div>
           <div class="chat-scroll" id="chat-log" role="log" aria-live="polite" aria-relevant="additions text">
-            <div class="day-label">SAMPLE CONVERSATION</div>
-            <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Hi! I can help you explore a sample product enquiry. What would you like to know?</p><span class="time">Just now</span></div>
+            <div class="message incoming"><span class="message-label">ASSISTANT</span><p>Ask me about the sample catalogue.</p><span class="time">Just now</span></div>
           </div>
           <div class="composer-wrap">
-            <p class="try-label">TRY A QUESTION</p>
+            <p class="try-label">EXAMPLE REQUESTS</p>
             <div class="prompts" aria-label="Example messages">
-              <button type="button" data-prompt="What products are available?">What products are available?</button>
-              <button type="button" data-prompt="How much is a notebook?">How much is a notebook?</button>
-              <button type="button" data-prompt="How does delivery work?">How does delivery work?</button>
+              <button type="button" data-prompt="What products are available?">Products</button>
+              <button type="button" data-prompt="How much is a notebook?">Notebook price</button>
+              <button type="button" data-prompt="How does delivery work?">Delivery</button>
             </div>
             <form id="message-form" class="composer">
               <label class="sr-only" for="message-input">Your sample message</label>
-              <input id="message-input" name="message" maxlength="500" placeholder="Type a sample message…" autocomplete="off" required>
+              <input id="message-input" name="message" maxlength="500" placeholder="Enter a sample message…" autocomplete="off" required>
               <button id="send-button" type="submit" aria-label="Send message"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M4 11.6 20 4l-5.7 16-3-6.2L4 11.6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.3 13.8 4.8-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </form>
-            <p class="privacy">Demo messages only. No WhatsApp messages are sent.</p>
+            <p class="privacy">No WhatsApp message is sent. Responses are scripted.</p>
           </div>
         </section>
-
         <section class="trace-panel" aria-labelledby="trace-title">
-          <div class="panel-head trace-head"><div><p class="panel-kicker">REQUEST OBSERVABILITY</p><h2 id="trace-title">Follow the request</h2></div><span class="trace-live"><span></span> TRACE</span></div>
+          <div class="panel-head trace-head"><div><p class="panel-kicker">02 / EXECUTION</p><h3 id="trace-title">Request trace</h3></div><span id="trace-state" class="trace-state">READY</span></div>
           <div class="trace-content">
-            <div class="trace-intro"><div><p class="trace-heading">Message journey</p><p class="trace-subtitle">A closer look at the flow behind each reply.</p></div><span id="trace-state" class="trace-state">READY</span></div>
             <ol id="stages" class="stages" aria-label="Processing stages">
               <li class="stage" data-stage="0"><div class="stage-marker"><span>01</span></div><div class="stage-body"><h3>Message received</h3><p>Simulated messaging transport</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="1"><div class="stage-marker"><span>02</span></div><div class="stage-body"><h3>Request prepared</h3><p>Message validated and sample context selected</p></div><span class="stage-indicator">WAITING</span></li>
-              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted by default; no model call</p></div><span class="stage-indicator">WAITING</span></li>
+              <li class="stage" data-stage="2"><div class="stage-marker"><span>03</span></div><div class="stage-body"><h3>Assistant response</h3><p>Scripted response; no model call</p></div><span class="stage-indicator">WAITING</span></li>
               <li class="stage" data-stage="3"><div class="stage-marker"><span>04</span></div><div class="stage-body"><h3>Reply returned</h3><p>Response returned to this conversation</p></div><span class="stage-indicator">WAITING</span></li>
             </ol>
-            <div id="trace-meta" class="trace-meta"><div><span>TRANSPORT</span><strong id="transport-value">Simulated</strong></div><div><span>RESPONSE SOURCE</span><strong id="model-value">Scripted by default</strong></div><div><span>REQUEST ID</span><strong id="request-value">—</strong></div></div>
-            <div class="scenario"><div><p class="trace-heading">Explore a failure</p><p class="trace-subtitle">See how the service handles a simulated failure.</p></div><label for="scenario-select">Response scenario</label><select id="scenario-select"><option value="normal">Normal response</option><option value="timeout">Simulated model timeout</option><option value="unavailable">Simulated model unavailable</option></select></div>
+            <p class="timing-note">Times are offsets from the start of the request.</p>
+            <div id="trace-meta" class="trace-meta"><div><span>TRANSPORT</span><strong id="transport-value">Simulated</strong></div><div><span>RESPONSE SOURCE</span><strong id="model-value">Scripted</strong></div><div><span>REQUEST ID</span><strong id="request-value">—</strong></div></div>
+            <div class="scenario"><div><p class="trace-heading">Test a failure</p><p class="trace-subtitle">Simulate an unavailable or timed-out model.</p></div><label for="scenario-select">Response scenario</label><select id="scenario-select"><option value="normal">Normal response</option><option value="timeout">Simulated model timeout</option><option value="unavailable">Simulated model unavailable</option></select></div>
             <p id="status-message" class="error" role="status" aria-live="polite"></p>
           </div>
         </section>
       </div>
     </section>
 
-    <section class="about" id="about"><div><p class="eyebrow"><span></span> THE PROJECT</p><h2>Built around a real workflow.</h2></div><div><p>This interactive reconstruction is based on a client-facing WhatsApp assistant I built and deployed, connecting customer messages with a locally hosted language model.</p><p>The sandbox uses fictional business data and simulated messaging. Responses are scripted by default; the response source and request stages are shown for each interaction.</p></div></section>
+    <section class="engineering" id="about" aria-labelledby="engineering-title">
+      <div class="engineering-heading"><div><p class="section-kicker">ORIGINAL SYSTEM / ENGINEERING</p><h2 id="engineering-title">Built to handle the details.</h2></div><a href="https://github.com/therealjosemaria/messageflow">VIEW SANDBOX CODE <span aria-hidden="true">↗</span></a></div>
+      <div class="engineering-grid">
+        <article><span>01 / SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
+        <article><span>02 / TRAFFIC</span><h3>Rate limiting</h3><p>In-memory limit of five messages per ten seconds, per session.</p></article>
+        <article><span>03 / DELIVERY</span><h3>Duplicate handling</h3><p>MessageSid deduplication logic; suppression behavior is under review.</p></article>
+      </div>
+      <p class="project-note">These details describe the original implementation. This public reconstruction simulates transport and responses; it does not implement the original webhook verification or rate limiting. A separate local exercise demonstrates in-process duplicate handling.</p>
+    </section>
   </main>
-  <footer><span>messageflow</span><p>A closer look at how an assistant handles a message.</p><a href="https://github.com/therealjosemaria/messageflow">View source on GitHub</a><span>BUILT BY JOSÉ MOSCIARO</span></footer>
+  <footer><span class="footer-brand">MESSAGEFLOW</span><p>AN INTERACTIVE ENGINEERING WORK SAMPLE</p><a href="https://github.com/therealjosemaria/messageflow">GITHUB ↗</a><span>BUILT BY JOSÉ MOSCIARO</span></footer>
 </body>
 </html>
