@@ -18,19 +18,21 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <h1 id="page-title">Message pipeline</h1>
-        <p class="lede">A customer messaging assistant integrated with WhatsApp and Facebook business accounts.</p>
+        <h1 id="page-title">A customer messaging assistant integrated with WhatsApp and Facebook business accounts.</h1>
       </div>
     </section>
 
-    <section class="architecture" aria-label="Client system message pipeline">
-      <ol class="architecture-flow" aria-label="Client system flow">
-        <li><strong>WhatsApp</strong><small>Customer message</small></li>
-        <li><strong>Twilio</strong><small>Messaging channel</small></li>
-        <li><strong>API service</strong><small>Request handling</small></li>
-        <li><strong>Qwen2.5 1.5B</strong><small>Instruct model · llama.cpp on Pi</small></li>
-        <li><strong>Reply</strong><small>Back to customer</small></li>
-      </ol>
+    <section class="pipeline-section" aria-labelledby="pipeline-title">
+      <h2 id="pipeline-title">Message pipeline</h2>
+      <div class="architecture">
+        <ol class="architecture-flow" aria-label="Client system flow">
+          <li><strong>WhatsApp</strong><small>Customer message</small></li>
+          <li><strong>Twilio</strong><small>Messaging channel</small></li>
+          <li><strong>API service</strong><small>Request handling</small></li>
+          <li><strong>Qwen2.5 1.5B</strong><small>Instruct model · llama.cpp on Pi</small></li>
+          <li><strong>Reply</strong><small>Back to customer</small></li>
+        </ol>
+      </div>
     </section>
 
     <section class="engineering" id="about" aria-labelledby="engineering-title">

@@ -111,7 +111,7 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
 
 /* Peer sections share one heading scale; cards remain subordinate. */
 :root{--section-title-size:30px;--section-title-tracking:-.75px}
-.engineering-heading h2,.design-options>h2,.demo-section>h2{margin:0;color:var(--ink);font-size:var(--section-title-size);font-weight:650;line-height:1.2;letter-spacing:var(--section-title-tracking)}
+.engineering-heading h2,.design-options>h2,.demo-section>h2,.pipeline-section>h2{margin:0;color:var(--ink);font-size:var(--section-title-size);font-weight:650;line-height:1.2;letter-spacing:var(--section-title-tracking)}
 .engineering{padding-bottom:0}
 .design-options{margin:64px 0 78px}
 .design-options .engineering-grid{margin-top:32px}
@@ -123,10 +123,15 @@ footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
   .demo-section>h2{margin-bottom:24px}
 }
 
-/* Bring the actual workflow forward as the hero visual. */
-.intro{grid-template-columns:1fr;gap:0;align-items:start;padding-bottom:30px}
-.intro-copy{max-width:none}
-.intro h1{font-size:clamp(48px,7vw,88px)}
+/* The project description leads into the pipeline and its peer sections. */
+.intro{grid-template-columns:1fr;gap:0;align-items:start;padding-bottom:64px}
+.intro-copy{max-width:1040px}
+.intro h1{font-size:clamp(34px,3.2vw,42px);line-height:1.2;letter-spacing:-1.3px}
+.pipeline-section>h2{margin-bottom:32px}
+.pipeline-section + .engineering{padding-top:48px}
 @media(max-width:800px){
-  .intro{padding-bottom:28px}
+  .intro{padding-bottom:48px}
+  .intro h1{font-size:clamp(30px,7vw,34px);letter-spacing:-1px}
+  .pipeline-section>h2{margin-bottom:24px}
+  .pipeline-section + .engineering{padding-top:40px}
 }
