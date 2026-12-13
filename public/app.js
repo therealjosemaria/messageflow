@@ -69,7 +69,8 @@ function renderTrace(data) {
   if (stages.length) stageList.replaceChildren(...stages.map((stage, index) => {
     const stageStatus = ['complete', 'simulated', 'error'].includes(stage.status) ? stage.status : 'complete';
     const duration = Number.isFinite(stage.duration_ms) ? ` · +${Math.round(stage.duration_ms)} ms` : '';
-    return stageElement(index, String(stage.name || 'Processing'), String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
+    const name = stage.name === 'Model response' ? 'Assistant response' : String(stage.name || 'Processing');
+    return stageElement(index, name, String(stage.detail || ''), stageStatus, `${stageStatus.toUpperCase()}${duration}`);
   }));
   document.querySelector('#request-value').textContent = String(data.request_id || '—');
   setTraceState(stages.some(stage => stage.status === 'error') ? 'FALLBACK' : 'COMPLETE');

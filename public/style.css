@@ -53,3 +53,14 @@ footer a{margin-left:0}
 @media(max-width:360px){.topbar{gap:16px}.header-right .social-label{display:none}}
 .footer-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
 @media(max-width:400px){.footer-nav{gap:14px}}
+
+/* Match the social navigation in both locations and use ample touch targets. */
+.lede{max-width:860px}
+.header-right,.footer-nav{display:flex;align-items:center;gap:2px}
+.header-right a,.footer-nav a{width:44px;height:44px;display:grid;place-items:center;padding:0;border:0;border-radius:5px;color:#34373d;text-decoration:none}
+.header-right svg,.footer-nav svg{display:block;width:18px;height:18px;flex:none}
+footer .footer-brand{font-size:14px;letter-spacing:.9px;color:#191b20}
+.header-right a:hover,.footer-nav a:hover{color:#204675;background:#edf1f5}
+.engineering-grid article>span,.stage-indicator,.try-label,.stage p,.timing-note,.panel-kicker,.trace-meta span,.time,.composer input::placeholder{color:#626770}
+.engineering-grid article>span,.try-label,.panel-kicker,.message-label,.safe-badge,.trace-meta span{font-size:10px}
+@media(max-width:400px){footer .footer-brand{font-size:12px;letter-spacing:.5px}}
