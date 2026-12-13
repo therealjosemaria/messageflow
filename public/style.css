@@ -51,3 +51,5 @@ footer a{margin-left:0}
 .header-right a{display:inline-flex;align-items:center;gap:6px}.header-right svg{flex:none}.architecture-flow{padding-top:0}
 @media(max-width:400px){.brand{font-size:12px;letter-spacing:.5px}.header-right{gap:10px;font-size:9px}.header-right svg{width:14px;height:14px}}
 @media(max-width:360px){.topbar{gap:16px}.header-right .social-label{display:none}}
+.footer-nav{display:flex;align-items:center;gap:24px;margin-left:auto}
+@media(max-width:400px){.footer-nav{gap:14px}}

@@ -17,7 +17,7 @@
   <main>
     <section class="intro" aria-labelledby="page-title">
       <div class="intro-copy">
-        <h1 id="page-title">Message <em>pipeline</em></h1>
+        <h1 id="page-title">Message pipeline</h1>
         <p class="lede">A WhatsApp assistant integrated with WhatsApp and Facebook business accounts.</p>
       </div>
     </section>
@@ -76,7 +76,7 @@
     </section>
 
     <section class="engineering" id="about" aria-labelledby="engineering-title">
-      <div class="engineering-heading"><div><h2 id="engineering-title">Client backend engineering</h2></div></div>
+      <div class="engineering-heading"><div><h2 id="engineering-title">Backend engineering</h2></div></div>
       <div class="engineering-grid">
         <article><span>SECURITY</span><h3>Request verification</h3><p>Twilio request signatures checked before processing.</p></article>
         <article><span>VALIDATION</span><h3>Input validation</h3><p>Normalization, length limits and allowed values checked before routing.</p></article>
@@ -89,8 +89,7 @@
         <article><span>RECOVERY</span><h3>Failure handling</h3><p>Handoff retries and an attempted alert if all handoffs fail.</p></article>
       </div>
       <div class="design-options" aria-labelledby="design-options-title">
-        <h3 id="design-options-title">Scaling with the business</h3>
-        <p class="design-options-intro">Possible extensions, selected against uptime, latency and budget needs.</p>
+        <h3 id="design-options-title">Scaling options</h3>
         <div class="engineering-grid">
           <article><span>RESILIENCE</span><h3>Failover</h3><p>A second local or cloud deployment can improve availability, at additional cost and complexity.</p></article>
           <article><span>DELIVERY</span><h3>Durable queue</h3><p>A queue such as Amazon SQS can buffer work and support retries; consumers still need idempotency.</p></article>
@@ -99,6 +98,13 @@
       </div>
     </section>
   </main>
-  <footer><a href="https://github.com/therealjosemaria/messageflow" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">GITHUB ↗</a></footer>
+  <footer>
+    <span class="footer-brand">MESSAGEFLOW</span>
+    <nav class="footer-nav" aria-label="Social links">
+      <a href="https://github.com/therealjosemaria/messageflow" target="_blank" rel="noopener noreferrer" aria-label="View source on GitHub (opens in a new tab)">GITHUB ↗</a>
+      <a href="https://www.linkedin.com/in/josemosciaro" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile (opens in a new tab)">LINKEDIN ↗</a>
+      <a href="https://x.com/JoseMosciaro" target="_blank" rel="noopener noreferrer" aria-label="X profile (opens in a new tab)">X ↗</a>
+    </nav>
+  </footer>
 </body>
 </html>
